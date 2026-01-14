@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Oficial - Carrera IPN 11K 2026</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --ipn-guinda: #6A1B31;
+            --ipn-oro: #BC955C;
+            --gris-fondo: #f4f4f4;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--gris-fondo);
+            margin: 0;
+            padding: 10px;
+            color: #333;
+        }
+
+        .form-container {
+            max-width: 900px;
+            background: var(--blanco);
+            margin: 20px auto;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            border-top: 12px solid var(--ipn-guinda);
+        }
+
+        /* Encabezado Estilo 2026 */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--ipn-oro);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .header-text h1 { margin: 0; color: var(--ipn-guinda); font-size: 26px; }
+        .header-text p { margin: 5px 0; font-weight: bold; color: var(--ipn-oro); }
+
+        .system-info {
+            display: flex;
+            gap: 10px;
+        }
+
+        .info-box {
+            background: #2d3436;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        .info-box span { display: block; font-size: 16px; font-weight: bold; color: var(--ipn-oro); }
+
+        /* Cuadrícula del formulario */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; }
+
+        input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            background: #fff;
+        }
+
+        /* Radio buttons estilo moderno */
+        .options-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .option-item {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        /* Área de Firma y Archivo */
+        .signature-pad {
+            border: 2px solid #ddd;
+            background: #fdfdfd;
+            border-radius: 8px;
+            cursor: crosshair;
+            width: 100%;
+            height: 180px;
+        }
+
+        .file-drop {
+            border: 2px dashed var(--ipn-oro);
+            padding: 20px;
+            text-align: center;
+            background: #fffef0;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit {
+            background: var(--ipn-guinda);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-submit:hover { background: #4a1222; transform: translateY(-2px); }
+
+        .legal { font-size: 11px; color: #777; margin-top: 25px; text-align: justify; line-height: 1.4; }
+
+        @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <div class="header">
+        <div class="header-text">
+            <p>"LA SUSTENTABILIDAD ES NUESTRA META"</p>
+            <h1>CARRERA IPN 11K 2026</h1>
+            <small>SEDE: OAXACA | Domingo 24 de mayo - 06:30 hrs</small>
+        </div>
+        <div class="system-info">
+            <div class="info-box">FECHA LLENADO <span id="auto-fecha">--/--/--</span></div>
+            <div class="info-box">No. CORREDOR <span id="auto-folio">SISTEMA</span></div>
+        </div>
+    </div>
+
+    <form id="formRegistro">
+        <div class="form-group">
+            <label>2. ¿Acepta el aviso de privacidad para el tratamiento de datos personales?</label>
+            <div class="options-group">
+                <label class="option-item"><input type="radio" name="privacidad" value="Sí" required> Sí</label>
+                <label class="option-item"><input type="radio" name="privacidad" value="No"> No</label>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group">
+                <label for="ap_paterno">3. Apellido Paterno</label>
+                <input type="text" id="ap_paterno" required>
+            </div>
+            <div class="form-group">
+                <label for="ap_materno">4. Apellido Materno</label>
+                <input type="text" id="ap_materno" required>
+            </div>
+            <div class="form-group">
+                <label for="nombres">5. Nombre(s)</label>
+                <input type="text" id="nombres" required>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group">
+                <label>6. Sexo</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="sexo" value="Masculino" required> Masc.</label>
+                    <label class="option-item"><input type="radio" name="sexo" value="Femenino"> Fem.</label>
+                    <label class="option-item"><input type="radio" name="sexo" value="Otro"> No binario</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="f_nac">7. Fecha de nacimiento</label>
+                <input type="date" id="f_nac" required>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group">
+                <label for="email">8. Correo electrónico</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="tel">9. Teléfono (celular o fijo)</label>
+                <input type="tel" id="tel" required>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group">
+                <label for="pais">10. País</label>
+                <input type="text" id="pais" value="México">
+            </div>
+            <div class="form-group">
+                <label for="estado">11. Estado</label>
+                <input type="text" id="estado" value="Oaxaca">
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="form-group">
+                <label>12. Tipo de participante</label>
+                <select id="tipo_p" required>
+                    <option value="Comunidad Politécnica">Comunidad Politécnica</option>
+                    <option value="Público en General">Público en General</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>13. Distancia</label>
+                <select id="distancia" required>
+                    <option value="5 km">5 km</option>
+                    <option value="11 km">11 km</option>
+                    <option value="21 km">21 km</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>14. Talla de playera</label>
+                <select id="talla" required>
+                    <option value="XCH">XCH</option>
+                    <option value="CH">CH</option>
+                    <option value="M">M</option>
+                    <option value="G">G</option>
+                    <option value="XG">XG</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Subir Credencial o Identificación (PDF)</label>
+            <div class="file-drop">
+                <input type="file" id="archivo_pdf" accept=".pdf" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>15. Firma digital de aceptación (Táctil/Mouse)</label>
+            <canvas id="pizarra" class="signature-pad"></canvas>
+            <button type="button" onclick="limpiarFirma()" style="margin-top:5px; cursor:pointer;">Limpiar Firma</button>
+        </div>
+
+        <button type="button" onclick="procesarRegistro()" class="btn-submit">FINALIZAR REGISTRO Y DESCARGAR</button>
+
+        <div class="legal">
+            <strong>Aviso Importante:</strong> La información contenida en el presente documento se sujeta a la Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados. Al finalizar, el sistema generará un número de corredor único que aparecerá en su comprobante descargable.
+        </div>
+    </form>
+</div>
+
+<script>
+    // 1. Automatización de Fecha y Folio
+    const fechaHoy = new Date();
+    document.getElementById('auto-fecha').innerText = fechaHoy.toLocaleDateString();
+    const folioRandom = "2026-" + Math.floor(Math.random() * 8999 + 1000);
+    document.getElementById('auto-folio').innerText = folioRandom;
+
+    // 2. Lógica de Firma (Canvas)
+    const canvas = document.getElementById('pizarra');
+    const ctx = canvas.getContext('2d');
+    let dibujando = false;
+
+    function ajustarCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#000";
+    }
+    window.onresize = ajustarCanvas;
+    ajustarCanvas();
+
+    function obtenerPosicion(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvas.addEventListener('mousedown', (e) => { dibujando = true; ctx.beginPath(); const p = obtenerPosicion(e); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if(!dibujando) return; const p = obtenerPosicion(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
+    canvas.addEventListener('mouseup', () => dibujando = false);
+    canvas.addEventListener('touchstart', (e) => { dibujando = true; ctx.beginPath(); const p = obtenerPosicion(e); ctx.moveTo(p.x, p.y); e.preventDefault(); });
+    canvas.addEventListener('touchmove', (e) => { if(!dibujando) return; const p = obtenerPosicion(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
+
+    function limpiarFirma() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+    // 3. Generar Comprobante PDF
+    async function procesarRegistro() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        
+        // Recopilación de datos
+        const datos = {
+            nombre: document.getElementById('nombres').value + " " + document.getElementById('ap_paterno').value,
+            folio: folioRandom,
+            distancia: document.getElementById('distancia').value,
+            talla: document.getElementById('talla').value,
+            tipo: document.getElementById('tipo_p').value,
+            fecha: document.getElementById('auto-fecha').innerText
+        };
+
+        if(!datos.nombre || !document.getElementById('archivo_pdf').files[0]) {
+            alert("Por favor, completa todos los campos y sube tu credencial en PDF.");
+            return;
+        }
+
+        // Diseño del PDF
+        doc.setFillColor(106, 27, 49);
+        doc.rect(0, 0, 210, 40, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(20);
+        doc.text("REGISTRO IPN 11K - 2026", 105, 20, {align: 'center'});
+        doc.setFontSize(12);
+        doc.text("COMPROBANTE OFICIAL DE INSCRIPCIÓN", 105, 30, {align: 'center'});
+
+        doc.setTextColor(0, 0, 0);
+        doc.text(`NÚMERO DE CORREDOR: ${datos.folio}`, 20, 60);
+        doc.text(`Participante: ${datos.nombre}`, 20, 70);
+        doc.text(`Tipo: ${datos.tipo}`, 20, 80);
+        doc.text(`Distancia: ${datos.distancia}`, 20, 90);
+        doc.text(`Talla: ${datos.talla}`, 20, 100);
+        doc.text(`Fecha de Registro: ${datos.fecha}`, 20, 110);
+
+        // Insertar Firma
+        const imgFirma = canvas.toDataURL('image/png');
+        doc.text("Firma del Participante:", 20, 130);
+        doc.addImage(imgFirma, 'PNG', 20, 135, 60, 30);
+        
+        doc.save(`Registro_IPN_2026_${datos.folio}.pdf`);
+        alert("¡Registro exitoso! Tu comprobante se ha descargado.");
+    }
+</script>
+
+</body>
+</html>
