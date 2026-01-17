@@ -3,348 +3,253 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro Carrera IPN 11K 2026</title>
+    <title>Registro Oficial IPN 11K 2026 - Oaxaca</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <style>
-        :root {
-            --ipn-guinda: #6A1B31;
-            --ipn-oro: #BC955C;
-            --bg: #f0f2f5;
-            --white: #ffffff;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg);
-            margin: 0;
-            padding: 10px;
-            color: #1a1a1a;
-        }
-
-        .form-container {
-            width: 100%;
-            max-width: 850px;
-            margin: 10px auto;
-            background: var(--white);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        :root { --ipn-guinda: #6A1B31; --ipn-oro: #BC955C; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 15px; }
+        
+        .container { 
+            max-width: 800px; margin: auto; background: white; padding: 30px;
+            border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             border-top: 10px solid var(--ipn-guinda);
         }
 
-        /* Encabezado Responsivo */
-        .header {
-            padding: 20px;
-            background: #fff;
-            border-bottom: 2px solid var(--ipn-oro);
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
+        .header-main { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--ipn-oro); padding-bottom: 15px; margin-bottom: 20px; }
+        .inst-info h1 { margin: 0; color: var(--ipn-guinda); font-size: 1.4rem; }
+        .inst-info p { margin: 2px 0; font-weight: bold; font-size: 0.85rem; color: #555; }
+
+        .folio-box { border: 2px solid #000; padding: 8px; text-align: center; min-width: 110px; }
+        .folio-label { font-size: 0.65rem; font-weight: bold; display: block; text-transform: uppercase; }
+        .folio-num { font-size: 1.3rem; color: var(--ipn-guinda); font-weight: bold; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .full-width { grid-column: 1 / -1; }
+        
+        .field { display: flex; flex-direction: column; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+        label { font-size: 0.7rem; font-weight: bold; color: #666; text-transform: uppercase; margin-bottom: 2px; }
+        input, select { border: none; padding: 8px 0; font-size: 0.95rem; outline: none; background: transparent; }
+
+        .file-section { background: #f9f9f9; padding: 15px; border-radius: 5px; margin-top: 20px; border-left: 5px solid var(--ipn-oro); }
+        .file-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        input[type="file"] { background: white; border: 1px solid #ddd; padding: 5px; border-radius: 4px; font-size: 0.8rem; }
+
+        .signature-section { margin-top: 25px; text-align: center; }
+        .signature-canvas { border: 1px dashed #aaa; background: #fff; border-radius: 4px; width: 100%; height: 140px; cursor: crosshair; touch-action: none; }
+
+        .btn-generate {
+            background: var(--ipn-guinda); color: white; border: none; padding: 16px;
+            width: 100%; font-size: 1rem; font-weight: bold; border-radius: 4px;
+            cursor: pointer; margin-top: 20px; transition: 0.2s;
         }
-
-        @media (min-width: 600px) {
-            .header { flex-direction: row; justify-content: space-between; align-items: center; }
-        }
-
-        .header-brand h1 { margin: 0; color: var(--ipn-guinda); font-size: clamp(1.2rem, 5vw, 1.8rem); }
-        .header-brand p { margin: 5px 0; color: var(--ipn-oro); font-weight: bold; font-size: 0.9rem; }
-
-        .system-meta {
-            display: flex;
-            gap: 10px;
-            background: #333;
-            padding: 10px;
-            border-radius: 8px;
-            color: white;
-            justify-content: space-around;
-        }
-
-        .meta-item { text-align: center; font-size: 0.75rem; }
-        .meta-item span { display: block; color: var(--ipn-oro); font-weight: bold; font-size: 1rem; }
-
-        /* Cuerpo del Formulario */
-        .form-body { padding: 20px; }
-
-        .section-title {
-            background: #f8f9fa;
-            padding: 10px;
-            border-left: 4px solid var(--ipn-guinda);
-            margin: 20px 0 15px 0;
-            font-weight: bold;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-        }
-
-        /* Grid Responsivo Inteligente */
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr; /* Una columna en móvil */
-            gap: 15px;
-        }
-
-        @media (min-width: 600px) {
-            .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
-            .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-        }
-
-        .form-group { display: flex; flex-direction: column; }
-        label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; color: #444; }
-
-        input, select {
-            padding: 12px;
-            border: 1.5px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            width: 100%;
-            transition: border-color 0.3s;
-        }
-
-        input:focus { outline: none; border-color: var(--ipn-guinda); }
-
-        /* Opciones Radio */
-        .radio-box-group { display: flex; flex-wrap: wrap; gap: 8px; }
-        .radio-tag {
-            border: 1.5px solid #ddd;
-            padding: 10px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.9rem;
-        }
-        .radio-tag input { width: auto; }
-
-        /* Firma y Archivo */
-        .canvas-container {
-            background: #fafafa;
-            border: 2px dashed #ccc;
-            border-radius: 8px;
-            position: relative;
-            touch-action: none; /* Vital para móviles */
-        }
-
-        #pizarra { width: 100%; height: 180px; display: block; cursor: crosshair; }
-
-        .file-input-wrapper {
-            border: 2px dashed var(--ipn-oro);
-            padding: 20px;
-            text-align: center;
-            border-radius: 8px;
-            background: #fffdf5;
-        }
-
-        .btn-main {
-            background: var(--ipn-guinda);
-            color: white;
-            border: none;
-            padding: 20px;
-            width: 100%;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 25px;
-            transition: 0.3s;
-        }
-
-        .btn-main:hover { background: #4a1222; transform: translateY(-2px); }
-
-        .btn-clear {
-            background: #666;
-            color: white;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-size: 0.8rem;
-            margin-top: 10px;
-            cursor: pointer;
-        }
+        .btn-generate:hover { background: #4d1424; }
     </style>
 </head>
 <body>
 
-<div class="form-container">
-    <header class="header">
-        <div class="header-brand">
+<div class="container">
+    <div class="header-main">
+        <div class="inst-info">
             <h1>CARRERA IPN 11K 2026</h1>
-            <p>Sede: Oaxaca | Sostenibilidad es la meta</p>
+            <p>SEDE: OAXACA | Domingo 24 de mayo - 6:30 h</p>
         </div>
-        <div class="system-meta">
-            <div class="meta-item">FECHA REGISTRO <span id="sys-fecha"></span></div>
-            <div class="meta-item">NO. CORREDOR <span id="sys-folio">PENDIENTE</span></div>
+        <div class="folio-box">
+            <span class="folio-label">No. Corredor</span>
+            <span class="folio-num" id="disp-folio">0001</span>
         </div>
-    </header>
+    </div>
 
-    <form id="registroForm" class="form-body">
-        
-        <div class="section-title">1. Información del Participante</div>
+    <form id="regForm">
         <div class="form-grid">
-            <div class="form-group">
-                <label>Apellido Paterno</label>
-                <input type="text" id="paterno" required>
+            <div class="field"><label>1. Fecha de llenado</label><input type="text" id="fecha" readonly></div>
+            <div class="field">
+                <label>2. Aviso Privacidad</label>
+                <select id="privacidad">
+                    <option value="SÍ">SÍ, ACEPTO</option>
+                    <option value="NO">NO ACEPTO</option>
+                </select>
             </div>
-            <div class="form-group">
-                <label>Apellido Materno</label>
-                <input type="text" id="materno" required>
+            
+            <div class="field"><label>3. Apellido Paterno</label><input type="text" id="paterno" required></div>
+            <div class="field"><label>4. Apellido Materno</label><input type="text" id="materno" required></div>
+            <div class="field full-width"><label>5. Nombre(s)</label><input type="text" id="nombre" required></div>
+            
+            <div class="field"><label>6. Sexo</label><select id="sexo"><option value="Masculino">Masculino</option><option value="Femenino">Femenino</option><option value="Otro">Otro</option></select></div>
+            <div class="field"><label>7. Fecha Nacimiento</label><input type="date" id="f_nac" required></div>
+            <div class="field"><label>8. Correo Electrónico</label><input type="email" id="email" required></div>
+            <div class="field"><label>9. Teléfono</label><input type="tel" id="tel" required></div>
+            
+            <div class="field">
+                <label>12. Tipo Participante</label>
+                <select id="tipo"><option value="Comunidad Politécnica">Comunidad Politécnica</option><option value="Público en General">Público en General</option></select>
             </div>
-            <div class="form-group">
-                <label>Nombre(s)</label>
-                <input type="text" id="nombre" required>
+            <div class="field">
+                <label>13. Distancia</label>
+                <select id="distancia"><option value="5 km">5 km</option><option value="11 km">11 km</option></select>
+            </div>
+            <div class="field">
+                <label>14. Talla Playera</label>
+                <select id="talla"><option value="XCH">XCH</option><option value="CH">CH</option><option value="M" selected>M</option><option value="G">G</option><option value="XG">XG</option></select>
             </div>
         </div>
 
-        <div class="form-grid cols-2" style="margin-top:15px">
-            <div class="form-group">
-                <label>Sexo</label>
-                <div class="radio-box-group">
-                    <label class="radio-tag"><input type="radio" name="sexo" value="Masculino" required> Masc.</label>
-                    <label class="radio-tag"><input type="radio" name="sexo" value="Femenino"> Fem.</label>
-                    <label class="radio-tag"><input type="radio" name="sexo" value="Otro"> Otro</label>
+        <div class="file-section">
+            <label style="color: var(--ipn-guinda);">Documentación Obligatoria</label>
+            <div class="file-grid">
+                <div class="field">
+                    <label>Credencial de Elector (INE)</label>
+                    <input type="file" id="file_ine" accept="image/*,.pdf" required>
+                </div>
+                <div class="field">
+                    <label>Comprobante de Pago</label>
+                    <input type="file" id="file_pago" accept="image/*,.pdf" required>
                 </div>
             </div>
-            <div class="form-group">
-                <label>Fecha de Nacimiento</label>
-                <input type="date" id="nacimiento" required>
-            </div>
         </div>
 
-        <div class="section-title">2. Contacto y Ubicación</div>
-        <div class="form-grid cols-2">
-            <div class="form-group">
-                <label>Correo Electrónico</label>
-                <input type="email" id="email" required>
-            </div>
-            <div class="form-group">
-                <label>Teléfono</label>
-                <input type="tel" id="tel" required>
-            </div>
+        <div class="signature-section">
+            <label>15. Firma del participante o tutor</label>
+            <canvas id="pizarra" class="signature-canvas"></canvas>
+            <button type="button" onclick="limpiar()" style="background:none; border:none; color:blue; cursor:pointer; font-size:0.7rem; text-decoration:underline;">Limpiar Firma</button>
         </div>
 
-        <div class="section-title">3. Detalles de Competencia</div>
-        <div class="form-grid cols-3">
-            <div class="form-group">
-                <label>Distancia</label>
-                <select id="distancia">
-                    <option>5 km</option>
-                    <option selected>11 km</option>
-                    <option>21 km</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Talla Playera</label>
-                <select id="talla">
-                    <option>CH</option>
-                    <option selected>M</option>
-                    <option>G</option>
-                    <option>XG</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Tipo de Corredor</label>
-                <select id="tipo">
-                    <option>Público General</option>
-                    <option>Comunidad Politécnica</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="section-title">4. Documentación (PDF)</div>
-        <div class="file-input-wrapper">
-            <label>Subir Credencial o Identificación Oficial</label>
-            <input type="file" id="archivo_pdf" accept="application/pdf" required>
-            <p style="font-size: 0.75rem; color: #666; margin-top: 10px;">Obligatorio: Formato PDF solamente.</p>
-        </div>
-
-        <div class="section-title">5. Firma Digital de Aceptación</div>
-        <div class="canvas-container">
-            <canvas id="pizarra"></canvas>
-        </div>
-        <button type="button" class="btn-clear" onclick="limpiar()">Borrar firma</button>
-
-        <button type="button" onclick="descargar()" class="btn-main">FINALIZAR Y DESCARGAR COMPROBANTE</button>
+        <button type="button" onclick="generarSalida()" class="btn-generate">CONFIRMAR REGISTRO Y GENERAR PDF</button>
     </form>
 </div>
 
 <script>
-    // --- LÓGICA DE SISTEMA AUTOMÁTICO ---
+    // Configuración de Fecha
+    const fechaInput = document.getElementById('fecha');
     const hoy = new Date();
-    document.getElementById('sys-fecha').innerText = hoy.toLocaleDateString();
-    const folioAsignado = "IPN26-" + Math.floor(Math.random() * 9000 + 1000);
-    document.getElementById('sys-folio').innerText = folioAsignado;
+    fechaInput.value = hoy.toLocaleDateString('es-MX');
+    
+    let numCorredor = 1;
+    const dispFolio = document.getElementById('disp-folio');
 
-    // --- LÓGICA DE FIRMA RESPONSIVA ---
+    // Manejo de Firma
     const canvas = document.getElementById('pizarra');
     const ctx = canvas.getContext('2d');
     let dibujando = false;
 
-    function resizeCanvas() {
-        // Esto asegura que el canvas tenga el tamaño correcto internamente
+    function ajustarCanvas() {
         canvas.width = canvas.offsetWidth;
         canvas.height = canvas.offsetHeight;
-        ctx.lineWidth = 2;
-        ctx.lineCap = "round";
+        ctx.lineWidth = 2.5; ctx.lineCap = "round"; ctx.strokeStyle = "#000";
     }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', ajustarCanvas);
+    ajustarCanvas();
 
-    function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - rect.left, y: clientY - rect.top };
-    }
+    const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        const y = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: x - r.left, y: y - r.top };
+    };
 
-    const empezar = (e) => { dibujando = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); };
-    const mover = (e) => { if(!dibujando) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
-    const parar = () => dibujando = false;
-
-    canvas.addEventListener('mousedown', empezar);
-    canvas.addEventListener('mousemove', mover);
-    canvas.addEventListener('mouseup', parar);
-    canvas.addEventListener('touchstart', empezar);
-    canvas.addEventListener('touchmove', mover);
-    canvas.addEventListener('touchend', parar);
+    canvas.addEventListener('mousedown', (e) => { dibujando = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousemove', (e) => { if(!dibujando) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
+    window.addEventListener('mouseup', () => dibujando = false);
+    canvas.addEventListener('touchstart', (e) => { dibujando = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('touchmove', (e) => { if(!dibujando) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); });
 
     function limpiar() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
 
-    // --- GENERACIÓN DE PDF ---
-    function descargar() {
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF();
-        
-        const nombreComp = document.getElementById('nombre').value + " " + document.getElementById('paterno').value;
-        
-        if(!document.getElementById('paterno').value || !document.getElementById('archivo_pdf').files[0]) {
-            alert("Completa todos los datos y sube tu PDF.");
+    // Función Principal de Generación de PDF
+    async function generarSalida() {
+        // 1. Validación de Privacidad
+        if(document.getElementById('privacidad').value === 'NO') {
+            alert("No puede continuar si no acepta el Aviso de Privacidad.");
             return;
         }
 
-        // Estética del comprobante
-        doc.setFillColor(106, 27, 49);
-        doc.rect(0, 0, 210, 40, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(22);
-        doc.text("INSCRIPCIÓN IPN 11K - 2026", 105, 25, {align: 'center'});
+        // 2. Validación de Archivos
+        const ine = document.getElementById('file_ine').files[0];
+        const pago = document.getElementById('file_pago').files[0];
+        if(!ine || !pago) {
+            alert("Debe subir su Credencial de Elector y Comprobante de Pago para generar el registro.");
+            return;
+        }
 
-        doc.setTextColor(0, 0, 0);
-        doc.setFontSize(14);
-        doc.text(`FOLIO: ${folioAsignado}`, 20, 60);
-        doc.text(`PARTICIPANTE: ${nombreComp.toUpperCase()}`, 20, 75);
-        doc.text(`DISTANCIA: ${document.getElementById('distancia').value}`, 20, 90);
-        doc.text(`FECHA DE REGISTRO: ${hoy.toLocaleDateString()}`, 20, 105);
+        // 3. Validación de Campos Básicos
+        if(!document.getElementById('nombre').value) {
+            alert("Por favor, ingrese su nombre completo.");
+            return;
+        }
 
-        // Firma
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const n = `${document.getElementById('nombre').value} ${document.getElementById('paterno').value} ${document.getElementById('materno').value}`.toUpperCase();
+        const f = numCorredor.toString().padStart(4, '0');
+        const f_ll = fechaInput.value;
+
+        // --- PÁGINA 1: FORMULARIO ---
+        doc.setFillColor(106, 27, 49); doc.rect(0, 0, 210, 30, 'F');
+        doc.setTextColor(255); doc.setFont("helvetica", "bold"); doc.setFontSize(16);
+        doc.text("FORMULARIO DE REGISTRO DE PARTICIPANTE", 105, 15, {align:'center'});
+        doc.setFontSize(10); doc.text("CARRERA IPN 11K 2026 - OAXACA", 105, 23, {align:'center'});
+
+        doc.setTextColor(0); doc.setDrawColor(0); doc.rect(160, 40, 35, 18);
+        doc.setFontSize(7); doc.text("No. CORREDOR", 162, 45);
+        doc.setFontSize(12); doc.text(f, 177.5, 54, {align:'center'});
+
+        doc.setFontSize(10); doc.setFont("helvetica", "bold");
+        doc.text("DATOS TÉCNICOS", 20, 45);
+        doc.line(20, 47, 80, 47);
+
+        doc.setFont("helvetica", "normal");
+        let y = 60;
+        const datos = [
+            ["FECHA LLENADO:", f_ll], ["NOMBRE:", n],
+            ["SEXO:", document.getElementById('sexo').value], ["NACIMIENTO:", document.getElementById('f_nac').value],
+            ["TELÉFONO:", document.getElementById('tel').value], ["EMAIL:", document.getElementById('email').value],
+            ["PARTICIPANTE:", document.getElementById('tipo').value], ["DISTANCIA:", document.getElementById('distancia').value],
+            ["TALLA PLAYERA:", document.getElementById('talla').value],
+            ["DOCS ADJUNTOS:", "INE y Comprobante de Pago registrados"]
+        ];
+
+        datos.forEach(d => {
+            doc.setFont("helvetica", "bold"); doc.text(d[0], 25, y);
+            doc.setFont("helvetica", "normal"); doc.text(d[1], 75, y);
+            doc.setDrawColor(220); doc.line(25, y+2, 185, y+2);
+            y += 10;
+        });
+
+        // --- PÁGINA 2: EXONERACIÓN ---
+        doc.addPage();
+        doc.setFillColor(106, 27, 49); doc.rect(0, 0, 210, 15, 'F');
+        doc.setTextColor(255); doc.setFontSize(12); doc.text("EXONERACIÓN DE RESPONSABILIDAD LEGAL", 105, 10, {align:'center'});
+
+        doc.setTextColor(0); doc.setFontSize(8.5); doc.setFont("helvetica", "normal");
+        let currentY = 25;
+        const clausulas = [
+            "1. He leído la convocatoria del EVENTO, comprendo y acepto cumplir en cada una de sus partes lo estipulado.",
+            "2. Ratifico la veracidad de la información y documentos proporcionados (INE y Comprobante de Pago).",
+            "3. Acepto cumplir con los Lineamientos de Seguridad Sanitaria vigentes.",
+            "4. Manifiesto encontrarme en óptimas condiciones de salud, siendo el único responsable de cualquier accidente.",
+            "5. Libero de responsabilidad a los ORGANIZADORES de cualquier reclamación futura derivada de mi participación.",
+            "6. Autorizo atención médica necesaria en caso de accidente, aceptando que todos los gastos serán a mi costa.",
+            "7. Libero de responsabilidad a los ORGANIZADORES por las consecuencias derivadas de las acciones médicas.",
+            "8. Exonero de responsabilidad por robo o extravío de pertenencias durante el EVENTO."
+        ];
+
+        clausulas.forEach(c => {
+            const splitText = doc.splitTextToSize(c, 170);
+            doc.text(splitText, 20, currentY);
+            currentY += (splitText.length * 5) + 3;
+        });
+
+        doc.setFont("helvetica", "bold");
+        doc.text(`Participante: ${n} | Folio: ${f} | Fecha: ${f_ll}`, 20, currentY + 5);
+
         const imgFirma = canvas.toDataURL('image/png');
-        doc.text("FIRMA DEL CORREDOR:", 20, 130);
-        doc.addImage(imgFirma, 'PNG', 20, 135, 60, 25);
+        doc.addImage(imgFirma, 'PNG', 20, currentY + 10, 50, 20);
+        doc.line(20, currentY + 30, 80, currentY + 30);
+        doc.setFontSize(8); doc.text("FIRMA DEL PARTICIPANTE", 20, currentY + 35);
 
-        doc.save(`Comprobante_${folioAsignado}.pdf`);
-        alert("¡Registro exitoso! Comprobante descargado.");
+        doc.save(`Inscripcion_IPN_11K_${f}.pdf`);
+        numCorredor++; dispFolio.innerText = numCorredor.toString().padStart(4, '0');
+        alert("¡Registro exitoso! Se ha generado su expediente PDF.");
     }
 </script>
-
 </body>
 </html>
